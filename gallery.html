@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c84b78" />
+  <title data-i18n="title.gallery">Bridal Portfolio, Before &amp; After &amp; Student Work | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="site-announcement"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> <span>/</span> <span data-i18n="nav.gallery">Gallery</span></div>
+      <h1 data-i18n-html="gallery.pageTitle">Bridal Portfolio &amp; <em class="gold-text">Transformations</em></h1>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;" data-i18n="gallery.pageSubtitle">
+        Explore real royal brides, interactive before-and-after comparison sliders, and standout portfolio work created by our academy students.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-panel" style="justify-content:center;">
+          <div class="filter-pills" id="gallery-filter-pills">
+            <button type="button" class="filter-pill active" data-cat="All" data-i18n="gallery.filterAll">All Showcase</button>
+            <button type="button" class="filter-pill" data-cat="Before & After" data-i18n="gallery.filterBA">Before &amp; After</button>
+            <button type="button" class="filter-pill" data-cat="Bridal Portfolio" data-i18n="gallery.filterBridal">Bridal Portfolio</button>
+            <button type="button" class="filter-pill" data-cat="Student Work" data-i18n="gallery.filterStudent">Student Work</button>
+          </div>
+        </div>
+
+        <!-- Before & After Interactive Section -->
+        <div id="before-after-section" style="margin-bottom:3.5rem;">
+          <h2 class="font-display" style="font-size:2.1rem;margin-bottom:1.25rem;" data-i18n="gallery.baHeading">Interactive Before &amp; After Gallery</h2>
+          <div class="grid-2" id="gallery-ba-grid"></div>
+        </div>
+
+        <!-- Bridal & Student Work Grid -->
+        <div id="student-work">
+          <h2 class="font-display" style="font-size:2.1rem;margin-bottom:1.25rem;" id="gallery-grid-heading">Bridal &amp; Student Portfolio</h2>
+          <div class="grid-3" id="gallery-main-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Portfolio Spotlight Banner -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="certificate-showcase" style="text-align:center;">
+          <span class="eyebrow" data-i18n="gallery.spotlightEyebrow">Student Portfolio Advantage</span>
+          <h2 class="section-title" data-i18n-html="gallery.spotlightTitle">Build Your Own <em>Luxury Lookbook</em> While Learning</h2>
+          <p class="section-subtitle" style="max-width:680px;margin:0 auto 1.65rem;" data-i18n="gallery.spotlightDesc">
+            Every Pro &amp; Bridal batch graduate completes a guided studio portfolio photoshoot so you step out with real high-resolution client-ready images on Day One.
+          </p>
+          <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
+            <a href="admission.html" class="btn btn-primary btn-lg" data-i18n="home.founderApplyBtn">Apply for Next Batch</a>
+            <a href="courses.html" class="btn btn-outline btn-lg" data-i18n="gallery.compareCoursesBtn">Compare Courses</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="gallery-lightbox" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-gold" id="lb-cat">Portfolio</span>
+          <h3 class="font-display" id="lb-title" style="font-size:1.75rem;margin-top:0.25rem;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="lb-close" aria-label="Close lightbox">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="lb-img" src="" alt="" style="width:100%;max-height:520px;object-fit:contain;border-radius:14px;background:var(--bg-secondary);" />
+        <p id="lb-caption" style="margin:1rem 0 0;color:var(--text-secondary);"></p>
+        <div id="lb-artist" style="font-size:0.85rem;font-weight:700;color:var(--pink-primary);margin-top:0.4rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const e = KMAUI.escapeHTML;
+      const pillsWrap = document.getElementById('gallery-filter-pills');
+      const baSection = document.getElementById('before-after-section');
+      const baGrid = document.getElementById('gallery-ba-grid');
+      const mainGrid = document.getElementById('gallery-main-grid');
+      const heading = document.getElementById('gallery-grid-heading');
+      const lightbox = document.getElementById('gallery-lightbox');
+
+      let activeCat = window.location.hash === '#student-work' ? 'Student Work' : 'All';
+      let openLightboxId = null;
+
+      function syncPills() {
+        pillsWrap.querySelectorAll('.filter-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCat);
+        });
+      }
+
+      function populateLightbox(id) {
+        const rawItem = KMAStorage.getGallery().find(g => g.id === id);
+        if (!rawItem) return;
+        const item = KMAI18n.localizeGalleryItem(rawItem);
+        openLightboxId = id;
+        document.getElementById('lb-cat').textContent = item.category;
+        document.getElementById('lb-title').textContent = item.title;
+        document.getElementById('lb-img').src = KMAStorage.resolveAssetPath(item.image);
+        document.getElementById('lb-caption').textContent = item.caption || '';
+        document.getElementById('lb-artist').textContent = item.artist ? `${KMAI18n.t('common.artistLabel')}: ${item.artist}` : '';
+        lightbox.classList.add('open');
+      }
+
+      function renderGallery() {
+        const settings = KMAUI.getLocalizedSettings();
+        const items = KMAStorage.getGallery();
+        const baItems = items.filter(i => i.category === 'Before & After');
+        const photoItems = items.filter(i => i.category !== 'Before & After');
+
+        const showBA = activeCat === 'All' || activeCat === 'Before & After';
+        baSection.style.display = showBA && baItems.length ? 'block' : 'none';
+
+        if (showBA) {
+          baGrid.innerHTML = baItems.map(rawItem => {
+            const item = KMAI18n.localizeGalleryItem(rawItem);
+            return `
+              <div class="ba-card">
+                <div class="ba-slider">
+                  <img src="${e(KMAStorage.resolveAssetPath(item.beforeImage || item.image))}" alt="${e(KMAI18n.t('common.before'))} - ${e(item.title)}" />
+                  <div class="ba-after-wrap">
+                    <img src="${e(KMAStorage.resolveAssetPath(item.afterImage || item.image))}" alt="${e(KMAI18n.t('common.after'))} - ${e(item.title)}" />
+                  </div>
+                  <div class="ba-divider"><div class="ba-handle">⇄</div></div>
+                  <span class="ba-label ba-label--before">${e(KMAI18n.t('common.before'))}</span>
+                  <span class="ba-label ba-label--after">${e(KMAI18n.t('common.after'))}</span>
+                  <input type="range" min="2" max="98" value="50" class="ba-range" aria-label="${e(item.title)}" />
+                </div>
+                <div class="ba-caption">
+                  <span class="badge badge-pink">${e(item.artist || settings.founderName)}</span>
+                  <h3 class="font-display" style="font-size:1.45rem;margin:0.45rem 0 0.25rem;">${e(item.title)}</h3>
+                  <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">${e(item.caption || '')}</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+          KMAUI.initBeforeAfterSliders(baGrid);
+        }
+
+        const filteredPhotos = activeCat === 'All'
+          ? photoItems
+          : activeCat === 'Before & After'
+            ? []
+            : photoItems.filter(i => i.category === activeCat);
+
+        document.getElementById('student-work').style.display = activeCat === 'Before & After' ? 'none' : 'block';
+        heading.textContent = activeCat === 'Student Work'
+          ? KMAI18n.t('gallery.headingStudent')
+          : activeCat === 'Bridal Portfolio'
+            ? KMAI18n.t('gallery.headingBridal')
+            : KMAI18n.t('gallery.headingAll');
+
+        mainGrid.innerHTML = filteredPhotos.map(rawItem => {
+          const item = KMAI18n.localizeGalleryItem(rawItem);
+          return `
+            <article class="gallery-card js-open-lb" data-id="${e(item.id)}">
+              <div class="gallery-thumb">
+                <img src="${e(KMAStorage.resolveAssetPath(item.image))}" alt="${e(item.title)}" loading="lazy" />
+              </div>
+              <div class="gallery-meta">
+                <span class="badge badge-gold">${e(item.category)}</span>
+                <h3 class="font-display" style="font-size:1.38rem;margin:0.45rem 0 0.2rem;">${e(item.title)}</h3>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin:0 0 0.35rem;">${e(item.caption || '')}</p>
+                <div style="font-size:0.78rem;font-weight:700;color:var(--pink-primary);">${e(item.artist || '')}</div>
+              </div>
+            </article>
+          `;
+        }).join('') || `<p>${e(KMAI18n.t('gallery.emptyCategory'))}</p>`;
+
+        if (openLightboxId && lightbox.classList.contains('open')) {
+          populateLightbox(openLightboxId);
+        }
+      }
+
+      pillsWrap.addEventListener('click', (ev) => {
+        const pill = ev.target.closest('.filter-pill');
+        if (!pill) return;
+        activeCat = pill.getAttribute('data-cat');
+        syncPills();
+        renderGallery();
+      });
+
+      mainGrid.addEventListener('click', (ev) => {
+        const card = ev.target.closest('.js-open-lb');
+        if (!card) return;
+        populateLightbox(card.getAttribute('data-id'));
+      });
+
+      document.getElementById('lb-close').addEventListener('click', () => {
+        lightbox.classList.remove('open');
+        openLightboxId = null;
+      });
+      lightbox.addEventListener('click', (ev) => {
+        if (ev.target === lightbox) {
+          lightbox.classList.remove('open');
+          openLightboxId = null;
+        }
+      });
+
+      window.addEventListener('storage', renderGallery);
+      document.addEventListener('kma:langchange', renderGallery);
+      syncPills();
+      renderGallery();
+    });
+  </script>
+</body>
+</html>

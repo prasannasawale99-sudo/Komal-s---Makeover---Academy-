@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c84b78" />
+  <title data-i18n="title.courses">Makeup Courses &amp; Syllabus | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="site-announcement"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> <span>/</span> <span data-i18n="nav.courses">Courses</span></div>
+      <h1 data-i18n-html="courses.pageTitle">Certified <em class="gold-text">Makeup &amp; Beauty Courses</em></h1>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;" data-i18n="courses.pageSubtitle">
+        Explore course durations, detailed syllabus modules, live model practicals, and certification tracks tailored for beginners and pro artists.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar-panel">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="course-search-input" placeholder="Search courses (e.g., Bridal, HD, Hair, Saree)..." data-i18n-placeholder="courses.searchPlaceholder" aria-label="Search courses" />
+          </div>
+
+          <div class="filter-pills" id="course-filter-pills"></div>
+
+          <select id="course-sort-select" class="form-control" style="width:auto;min-width:190px;" aria-label="Sort courses">
+            <option value="default" data-i18n="courses.sortDefault">Sort: Recommended</option>
+            <option value="name-asc" data-i18n="courses.sortAsc">Name: A to Z</option>
+            <option value="name-desc" data-i18n="courses.sortDesc">Name: Z to A</option>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;">
+          <div id="course-result-count" style="font-size:0.9rem;font-weight:600;color:var(--text-secondary);"></div>
+          <div style="font-size:0.86rem;color:var(--gold-deep);font-weight:600;" data-i18n="courses.batchBanner">✦ Small Batch Sizes • Contact Studio for Batch Counseling</div>
+        </div>
+
+        <div class="grid-3" id="courses-catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Certificate & Admission CTA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="certificate-showcase">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+            <div style="max-width:680px;">
+              <span class="eyebrow" data-i18n="courses.certEyebrow">Every Course Includes Certification</span>
+              <h2 class="section-title" style="font-size:2.25rem;" data-setting="certificateTitle">ISO 9001:2015 Certified Academy Diploma</h2>
+              <p style="color:var(--text-secondary);margin-bottom:0;" data-setting="certificateNote">
+                Every graduate earns an authenticated Academy Certificate, professional portfolio shoot, and lifetime career placement support.
+              </p>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <a href="admission.html" class="btn btn-primary btn-lg" data-i18n="courses.fillAdmissionBtn">Fill Online Admission Form</a>
+              <a href="gallery.html#student-work" class="btn btn-outline btn-lg" data-i18n="courses.viewStudentWorkBtn">View Student Work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>

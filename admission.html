@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c84b78" />
+  <title data-i18n="title.admission">Online Student Admission | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="site-announcement"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> <span>/</span> <span data-i18n="nav.admission">Admission</span></div>
+      <h1 data-i18n-html="admission.pageTitle">Online <em class="gold-text">Student Admission</em></h1>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;" data-i18n="admission.pageSubtitle">
+        Register online for our upcoming makeup, bridal, hair, skincare, or saree draping batches and generate your printable admission confirmation immediately.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="split-feature" style="align-items:start;grid-template-columns:1.15fr 0.85fr;">
+          <!-- Left: Admission Form -->
+          <div>
+            <form class="form-panel" id="admission-form" novalidate>
+              <h2 class="font-display" style="font-size:2rem;margin-bottom:0.35rem;" data-i18n="admission.formTitle">Student Registration Form</h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.5rem;" data-i18n="admission.formSubtitle">
+                Fields marked with * are required. Your admission confirmation ID will be generated instantly.
+              </p>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="adm-course" data-i18n="admission.labelCourse">Select Course *</label>
+                  <select id="adm-course" class="form-control" required></select>
+                  <span class="field-error" id="adm-course-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-name" data-i18n="admission.labelName">Student Full Name *</label>
+                  <input type="text" id="adm-name" class="form-control" placeholder="e.g., Meera Patel" data-i18n-placeholder="admission.placeholderName" required />
+                  <span class="field-error" id="adm-name-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-phone" data-i18n="admission.labelPhone">Mobile / WhatsApp Number *</label>
+                  <input type="tel" id="adm-phone" class="form-control" placeholder="10-digit mobile number" data-i18n-placeholder="admission.placeholderPhone" required />
+                  <span class="field-error" id="adm-phone-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-email" data-i18n="admission.labelEmail">Email Address *</label>
+                  <input type="email" id="adm-email" class="form-control" placeholder="student@example.com" data-i18n-placeholder="admission.placeholderEmail" required />
+                  <span class="field-error" id="adm-email-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-dob" data-i18n="admission.labelDob">Date of Birth *</label>
+                  <input type="date" id="adm-dob" class="form-control" required />
+                  <span class="field-error" id="adm-dob-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-city" data-i18n="admission.labelCity">City / Address *</label>
+                  <input type="text" id="adm-city" class="form-control" placeholder="e.g., Bodwad / Jalgaon" data-i18n-placeholder="admission.placeholderCity" required />
+                  <span class="field-error" id="adm-city-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-batch" data-i18n="admission.labelBatch">Preferred Batch Timing</label>
+                  <select id="adm-batch" class="form-control">
+                    <option value="Morning Batch (10 AM – 1 PM)" data-i18n="admission.batchMorning">Morning Batch (10 AM – 1 PM)</option>
+                    <option value="Afternoon Batch (2 PM – 5 PM)" data-i18n="admission.batchAfternoon">Afternoon Batch (2 PM – 5 PM)</option>
+                    <option value="Weekend Batch (Sat – Sun)" data-i18n="admission.batchWeekend">Weekend Batch (Sat – Sun)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-experience" data-i18n="admission.labelExperience">Prior Makeup Experience</label>
+                  <select id="adm-experience" class="form-control">
+                    <option value="Beginner (No Prior Experience)" data-i18n="admission.expBeginner">Beginner (No Prior Experience)</option>
+                    <option value="Self-Taught / Hobbyist" data-i18n="admission.expSelf">Self-Taught / Hobbyist</option>
+                    <option value="Salon / Freelance Artist" data-i18n="admission.expSalon">Salon / Freelance Artist</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="adm-payment" data-i18n="admission.labelPayment">Payment Method *</label>
+                  <select id="adm-payment" class="form-control" required>
+                    <option value="" data-i18n="admission.choosePayment">-- Choose Payment Method --</option>
+                    <option value="UPI (Google Pay / PhonePe / Paytm)" data-i18n="admission.payUpi">UPI (Google Pay / PhonePe / Paytm)</option>
+                    <option value="Cash at Academy Desk" data-i18n="admission.payCash">Cash at Academy Desk</option>
+                    <option value="Bank Transfer (NEFT / IMPS)" data-i18n="admission.payBank">Bank Transfer (NEFT / IMPS)</option>
+                    <option value="Debit / Credit Card" data-i18n="admission.payCard">Debit / Credit Card</option>
+                  </select>
+                  <span class="field-error" id="adm-payment-err"></span>
+                </div>
+
+                <div class="form-group full" id="adm-payment-ref-wrap" style="display:none;">
+                  <label for="adm-payment-ref" data-i18n="admission.labelPaymentRef">Transaction / UTR Reference ID (Optional)</label>
+                  <input type="text" id="adm-payment-ref" class="form-control" placeholder="e.g., UPI Ref / Bank UTR Number (if already paid)" data-i18n-placeholder="admission.placeholderPaymentRef" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="adm-notes" data-i18n="admission.labelNotes">Career Goals or Questions (Optional)</label>
+                  <textarea id="adm-notes" class="form-control" rows="3" placeholder="Tell us what excites you most — Bridal artistry, salon career, or starting your own studio..." data-i18n-placeholder="admission.placeholderNotes"></textarea>
+                </div>
+
+                <div class="form-group full" style="margin-top:0.35rem;">
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="admission.submitBtn">Submit Admission &amp; Generate Confirmation</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Live Course & Certificate Preview -->
+          <aside style="display:grid;gap:1.5rem;" class="no-print">
+            <div class="luxury-card" id="adm-course-preview" style="padding:1.65rem;"></div>
+
+            <div class="certificate-showcase" style="padding:1.65rem;">
+              <span class="badge badge-gold" style="margin-bottom:0.65rem;" data-i18n="admission.certBadge">Certificate Included</span>
+              <h3 class="font-display" style="font-size:1.55rem;margin-bottom:0.45rem;" data-setting="certificateTitle">ISO 9001:2015 Certified Academy Diploma</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.85rem;" data-setting="certificateNote"></p>
+              <a href="gallery.html#student-work" class="btn btn-outline btn-sm" data-i18n="admission.inspectPortfolioBtn">Inspect Student Portfolio →</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Admission Confirmation Receipt Area -->
+        <div id="admission-receipt-section" style="margin-top:2.75rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const e = KMAUI.escapeHTML;
+      const form = document.getElementById('admission-form');
+      const courseSelect = document.getElementById('adm-course');
+      const paymentSelect = document.getElementById('adm-payment');
+      const paymentRefWrap = document.getElementById('adm-payment-ref-wrap');
+      const previewEl = document.getElementById('adm-course-preview');
+      const receiptArea = document.getElementById('admission-receipt-section');
+      let lastReceiptStudent = null;
+
+      if (paymentSelect && paymentRefWrap) {
+        const toggleRefField = () => {
+          const val = paymentSelect.value;
+          const showRef = val && val !== 'Cash at Academy Desk';
+          paymentRefWrap.style.display = showRef ? 'flex' : 'none';
+          if (!showRef) document.getElementById('adm-payment-ref').value = '';
+        };
+        paymentSelect.addEventListener('change', toggleRefField);
+      }
+
+      function populateCourseDropdown(preserveSelection) {
+        const prevVal = preserveSelection ? courseSelect.value : '';
+        const courses = KMAStorage.getCourses();
+        courseSelect.innerHTML =
+          `<option value="">${e(KMAI18n.t('admission.chooseCourseOption'))}</option>` +
+          courses.map(raw => {
+            const c = KMAI18n.localizeCourse(raw);
+            return `<option value="${e(c.id)}">${e(c.name)} — ${e(c.duration)}</option>`;
+          }).join('');
+
+        if (prevVal && courses.some(c => c.id === prevVal)) {
+          courseSelect.value = prevVal;
+        } else {
+          const params = new URLSearchParams(window.location.search);
+          const pre = params.get('course');
+          if (pre && courses.some(c => c.id === pre)) {
+            courseSelect.value = pre;
+          } else if (courses.length) {
+            courseSelect.value = courses[0].id;
+          }
+        }
+        renderCoursePreview();
+      }
+
+      function renderCoursePreview() {
+        const rawCourse = KMAStorage.getCourseById(courseSelect.value);
+        if (!rawCourse) {
+          previewEl.innerHTML = `<p style="margin:0;color:var(--text-secondary);">${e(KMAI18n.t('admission.previewEmpty'))}</p>`;
+          return;
+        }
+        const course = KMAI18n.localizeCourse(rawCourse);
+        previewEl.innerHTML = `
+          <img src="${e(KMAStorage.resolveAssetPath(course.image))}" alt="${e(course.name)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:1rem;" />
+          <span class="badge badge-pink">${e(course.category)} • ${e(course.duration)}</span>
+          <h3 class="font-display" style="font-size:1.75rem;margin:0.5rem 0 0.35rem;">${e(course.name)}</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:1rem;">${e(course.description)}</p>
+          <div style="background:var(--bg-secondary);border:1px solid var(--border-subtle);border-radius:12px;padding:1rem;display:grid;gap:0.45rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${e(KMAI18n.t('admission.previewDuration'))}</span><strong>${e(course.duration)}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${e(KMAI18n.t('admission.previewBatch'))}</span><strong>${e(course.batch || KMAI18n.t('common.flexible'))}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${e(KMAI18n.t('admission.previewLevel'))}</span><strong>${e(course.level || KMAI18n.translateValue('All Levels'))}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${e(KMAI18n.t('admission.previewCert'))}</span><strong>${e(course.certificate)}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${e(KMAI18n.t('admission.previewKit'))}</span><strong>${e(course.kitIncluded || KMAI18n.translateValue('Provided'))}</strong></div>
+          </div>
+        `;
+      }
+
+      function setErr(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.getElementById(id + '-err');
+        if (input) input.classList.toggle('is-invalid', Boolean(msg));
+        if (err) err.textContent = msg || '';
+      }
+
+      function renderReceipt(student) {
+        lastReceiptStudent = student;
+        const settings = KMAUI.getLocalizedSettings();
+        const logoSrc = KMAStorage.resolveAssetPath('images/logo.png');
+        const rawCourse = student.courseId ? KMAStorage.getCourseById(student.courseId) : null;
+        const locCourse = rawCourse ? KMAI18n.localizeCourse(rawCourse) : null;
+        const courseNameDisplay = locCourse ? locCourse.name : student.courseName;
+        const courseDurationDisplay = locCourse ? locCourse.duration : student.courseDuration;
+
+        const waMsg = KMAI18n.getLanguage() === 'mr'
+          ? `नमस्कार ${settings.academyName}! मी "${courseNameDisplay}" साठी माझा ऑनलाइन प्रवेश (${student.id}) सबमिट केला आहे. नाव: ${student.fullName}.`
+          : `Hello ${settings.academyName}! I just submitted my online admission (${student.id}) for "${student.courseName}". Name: ${student.fullName}.`;
+        const waConfirm = KMAUI.buildWhatsAppUrl(waMsg);
+
+        receiptArea.innerHTML = `
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <div style="display:flex;align-items:center;gap:0.9rem;">
+                <img src="${logoSrc}" alt="Academy Crest" style="width:58px;height:58px;border-radius:50%;border:1.5px solid #c69749;" />
+                <div>
+                  <div style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;">${e(KMAI18n.t('admission.receiptTitle'))}</div>
+                  <h2 class="font-display" style="font-size:1.85rem;">${e(settings.academyName)}</h2>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-success">${e(KMAI18n.translateValue(student.status))}</span>
+                <div style="font-weight:700;font-size:1rem;margin-top:0.35rem;">${e(KMAI18n.t('admission.receiptId'))} ${e(student.id)}</div>
+              </div>
+            </div>
+
+            <div class="receipt-grid">
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptStudentName'))}</span><strong>${e(student.fullName)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptPhone'))}</span><strong>${e(student.phone)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptEmail'))}</span><strong>${e(student.email)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptCity'))}</span><strong>${e(student.city)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptCourse'))}</span><strong>${e(courseNameDisplay)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptDuration'))}</span><strong>${e(courseDurationDisplay)}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptBatch'))}</span><strong>${e(KMAI18n.translateValue(student.batchPreference))}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptPayment'))}</span><strong>${e(KMAI18n.translateValue(student.paymentMethod || 'Cash at Academy Desk'))}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptTxRef'))}</span><strong>${e(student.paymentRef || KMAI18n.t('admission.payAtAcademy'))}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptExp'))}</span><strong>${e(KMAI18n.translateValue(student.experience || 'Beginner'))}</strong></div>
+              <div class="receipt-item"><span>${e(KMAI18n.t('admission.receiptCertTrack'))}</span><strong>${e(KMAI18n.translateValue(student.certificateStatus))}</strong></div>
+            </div>
+
+            <div style="margin-top:1.25rem;padding:0.9rem 1rem;border-radius:12px;background:var(--bg-secondary);font-size:0.86rem;">
+              ${KMAI18n.t('admission.receiptNote', { address: e(settings.address) })}
+            </div>
+
+            <div class="no-print" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.45rem;">
+              <button type="button" class="btn btn-gold" onclick="window.print()">${e(KMAI18n.t('admission.printBtn'))}</button>
+              <a href="${waConfirm}" target="_blank" rel="noopener" class="btn btn-whatsapp">${e(KMAI18n.t('admission.sendWaBtn'))}</a>
+              <button type="button" class="btn btn-outline" id="adm-new-btn">${e(KMAI18n.t('admission.newBtn'))}</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('adm-new-btn').addEventListener('click', () => {
+          lastReceiptStudent = null;
+          receiptArea.innerHTML = '';
+          form.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      courseSelect.addEventListener('change', renderCoursePreview);
+      populateCourseDropdown(false);
+
+      document.addEventListener('kma:langchange', () => {
+        populateCourseDropdown(true);
+        if (lastReceiptStudent) renderReceipt(lastReceiptStudent);
+      });
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        let ok = true;
+
+        const courseId = courseSelect.value;
+        const fullName = document.getElementById('adm-name').value.trim();
+        const phone = document.getElementById('adm-phone').value.replace(/\s+/g, '');
+        const email = document.getElementById('adm-email').value.trim();
+        const dob = document.getElementById('adm-dob').value;
+        const city = document.getElementById('adm-city').value.trim();
+        const batchPreference = document.getElementById('adm-batch').value;
+        const experience = document.getElementById('adm-experience').value;
+        const paymentMethod = document.getElementById('adm-payment').value;
+        const paymentRef = document.getElementById('adm-payment-ref').value.trim();
+        const notes = document.getElementById('adm-notes').value.trim();
+
+        ['adm-course', 'adm-name', 'adm-phone', 'adm-email', 'adm-dob', 'adm-city', 'adm-payment'].forEach(id => setErr(id, ''));
+
+        if (!courseId) { setErr('adm-course', KMAI18n.t('admission.errCourse')); ok = false; }
+        if (fullName.length < 2) { setErr('adm-name', KMAI18n.t('admission.errName')); ok = false; }
+        if (!/^[+\d][\d\s-]{8,14}$/.test(phone)) { setErr('adm-phone', KMAI18n.t('admission.errPhone')); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('adm-email', KMAI18n.t('admission.errEmail')); ok = false; }
+        if (!dob) { setErr('adm-dob', KMAI18n.t('admission.errDob')); ok = false; }
+        if (city.length < 2) { setErr('adm-city', KMAI18n.t('admission.errCity')); ok = false; }
+        if (!paymentMethod) { setErr('adm-payment', KMAI18n.t('admission.errPayment')); ok = false; }
+
+        if (!ok) {
+          KMAUI.showToast(KMAI18n.t('admission.errToast'), 'error');
+          return;
+        }
+
+        const course = KMAStorage.getCourseById(courseId);
+        const res = KMAStorage.addStudent({
+          fullName,
+          phone,
+          email,
+          dob,
+          city,
+          courseId,
+          courseName: course ? course.name : 'Makeup Course',
+          courseDuration: course ? course.duration : '',
+          batchPreference,
+          experience,
+          paymentMethod,
+          paymentRef,
+          notes
+        });
+
+        if (!res.ok) {
+          KMAUI.showToast(res.error || 'Could not submit admission.', 'error');
+          return;
+        }
+
+        KMAUI.showToast(KMAI18n.t('admission.toastSuccess', { id: res.record.id }));
+        form.reset();
+        if (paymentRefWrap) paymentRefWrap.style.display = 'none';
+        populateCourseDropdown(false);
+        renderReceipt(res.record);
+        receiptArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

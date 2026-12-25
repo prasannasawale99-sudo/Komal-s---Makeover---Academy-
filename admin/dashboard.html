@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#23131b" />
+  <title data-i18n="title.adminDashboard">Admin Dashboard | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" />
+  <link rel="apple-touch-icon" href="../images/logo.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout" id="admin-dashboard-root">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar no-print" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="../images/logo.png" id="admin-brand-logo" alt="Logo" />
+        <div>
+          <div class="sidebar-brand-title" id="admin-brand-name">Komal's Makeover</div>
+          <div class="sidebar-brand-sub" data-i18n="admin.dashboardSub">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Navigation">
+        <button type="button" class="sidebar-btn active" data-panel="overview">
+          <span class="sidebar-btn-left" data-i18n="admin.navOverview">✦ Dashboard Overview</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="courses">
+          <span class="sidebar-btn-left" data-i18n="admin.navCourses">🎓 Manage Courses</span>
+          <span class="sidebar-count" id="cnt-courses">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="students">
+          <span class="sidebar-btn-left" data-i18n="admin.navStudents">👩‍🎨 Manage Students</span>
+          <span class="sidebar-count" id="cnt-students">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="bookings">
+          <span class="sidebar-btn-left" data-i18n="admin.navBookings">📅 Manage Bookings</span>
+          <span class="sidebar-count" id="cnt-bookings">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="services">
+          <span class="sidebar-btn-left" data-i18n="admin.navServices">💄 Manage Services</span>
+          <span class="sidebar-count" id="cnt-services">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="gallery">
+          <span class="sidebar-btn-left" data-i18n="admin.navGallery">🖼 Manage Gallery</span>
+          <span class="sidebar-count" id="cnt-gallery">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="enquiries">
+          <span class="sidebar-btn-left" data-i18n="admin.navEnquiries">💬 Manage Enquiries</span>
+          <span class="sidebar-count" id="cnt-enquiries">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="reviews">
+          <span class="sidebar-btn-left" data-i18n="admin.navReviews">★ Manage Reviews</span>
+          <span class="sidebar-count" id="cnt-reviews">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="settings">
+          <span class="sidebar-btn-left" data-i18n="admin.navSettings">⚙ Website Settings</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-panel="export">
+          <span class="sidebar-btn-left" data-i18n="admin.navExport">⬇ Export Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="btn btn-outline btn-sm" style="color:#f9edf2;border-color:rgba(224,184,108,0.5);" data-i18n="admin.viewLiveSite">View Live Website</a>
+        <button type="button" class="btn btn-primary btn-sm" id="admin-logout-btn" data-i18n="admin.logoutBtn">Logout Session</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <header class="admin-topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn sidebar-toggle" id="admin-sidebar-toggle" aria-label="Toggle Sidebar">☰</button>
+          <h1 class="topbar-title" id="admin-panel-title">Dashboard Overview</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="admin-lang-switcher-slot"></div>
+          <span class="badge badge-gold" id="storage-usage-badge">LocalStorage: 0 KB</span>
+          <button type="button" class="btn btn-outline btn-sm" id="admin-theme-toggle">☾ Dark</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="notice-banner no-print" data-i18n-html="admin.storageNotice">
+          <strong>Browser LocalStorage Notice:</strong> All courses, services, admissions, bookings, gallery uploads, reviews, and website settings persist inside this browser's LocalStorage (no MySQL required). Uploaded images are compressed automatically to preserve browser storage quota.
+        </div>
+
+        <!-- 1. Overview -->
+        <section class="admin-panel active" id="panel-overview">
+          <div class="kpi-grid" id="kpi-cards"></div>
+
+          <div class="grid-2">
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2 class="admin-card-title" data-i18n="admin.recentBookings">Recent Appointment Bookings</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Client</th>
+                      <th>Service</th>
+                      <th>Date/Time</th>
+                      <th>Status</th>
+                      <th>Quick Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ov-recent-bookings"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2 class="admin-card-title" data-i18n="admin.recentStudents">Recent Student Admissions</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Admission ID</th>
+                      <th>Student</th>
+                      <th>Course</th>
+                      <th>Payment Method</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ov-recent-students"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Manage Courses -->
+        <section class="admin-panel" id="panel-courses">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.academyCourses">Academy Courses</h2>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                <input type="search" id="admin-course-search" class="form-control" placeholder="Search courses..." data-i18n-placeholder="admin.searchCoursesPh" style="width:230px;" />
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-course" data-i18n="admin.addCourseBtn">+ Add New Course</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Course Name</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Batch</th>
+                    <th>Visibility</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-courses-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Manage Students -->
+        <section class="admin-panel" id="panel-students">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.studentAdmissions">Student Admissions</h2>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                <input type="search" id="admin-student-search" class="form-control" placeholder="Search name, ID, mobile..." data-i18n-placeholder="admin.searchStudentsPh" style="width:240px;" />
+                <button type="button" class="btn btn-gold btn-sm" id="btn-students-export-quick" data-i18n="admin.exportCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Contact &amp; City</th>
+                    <th>Course &amp; Duration</th>
+                    <th>Batch</th>
+                    <th>Payment Method</th>
+                    <th>Status &amp; Certificate</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Manage Bookings -->
+        <section class="admin-panel" id="panel-bookings">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.bookingsTitle">Appointment Bookings &amp; Cancellations</h2>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                <select id="admin-booking-filter" class="form-control" style="width:220px;">
+                  <option value="All" data-i18n="admin.allStatuses">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Cancellation Requested">Cancellation Requested</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Cancelled">Cancelled</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <button type="button" class="btn btn-gold btn-sm" id="btn-bookings-export-quick" data-i18n="admin.exportCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Client</th>
+                    <th>Makeup Service</th>
+                    <th>Schedule</th>
+                    <th>Status / Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Manage Services -->
+        <section class="admin-panel" id="panel-services">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.makeupServicesTitle">Makeup Services</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-service" data-i18n="admin.addServiceBtn">+ Add Makeup Service</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Service Name</th>
+                    <th>Duration</th>
+                    <th>Category</th>
+                    <th>Homepage</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-services-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Manage Gallery -->
+        <section class="admin-panel" id="panel-gallery">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.galleryTitle">Bridal, Before &amp; After &amp; Student Gallery</h2>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+                <select id="admin-gallery-filter" class="form-control" style="width:200px;">
+                  <option value="All" data-i18n="admin.allCategories">All Categories</option>
+                  <option value="Bridal Portfolio">Bridal Portfolio</option>
+                  <option value="Before & After">Before &amp; After</option>
+                  <option value="Student Work">Student Work</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-gallery" data-i18n="admin.uploadGalleryBtn">+ Upload Gallery Image</button>
+              </div>
+            </div>
+            <div class="gallery-admin-grid" id="admin-gallery-grid"></div>
+          </div>
+        </section>
+
+        <!-- 7. Manage Enquiries -->
+        <section class="admin-panel" id="panel-enquiries">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.enquiriesTitle">Customer Enquiries</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID / Date</th>
+                    <th>Sender</th>
+                    <th>Topic</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-enquiries-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Manage Reviews -->
+        <section class="admin-panel" id="panel-reviews">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.reviewsTitle">Customer Testimonials &amp; Reviews</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-review" data-i18n="admin.addReviewBtn">+ Add Review</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Client / Student</th>
+                    <th>Category</th>
+                    <th>Rating</th>
+                    <th>Testimonial</th>
+                    <th>Display</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reviews-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Website Settings & Password Change -->
+        <section class="admin-panel" id="panel-settings">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.settingsTitle">Website Information &amp; Branding Settings</h2>
+            </div>
+            <form id="admin-settings-form" class="form-grid">
+              <div class="form-group">
+                <label for="set-academy-name" data-i18n="admin.setAcademyName">Academy Name</label>
+                <input type="text" id="set-academy-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-tagline" data-i18n="admin.setTagline">Brand Tagline</label>
+                <input type="text" id="set-tagline" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-founder" data-i18n="admin.setFounder">Founder Name</label>
+                <input type="text" id="set-founder" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-phone" data-i18n="admin.setPhone">Phone Number</label>
+                <input type="text" id="set-phone" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-whatsapp" data-i18n="admin.setWhatsapp">WhatsApp Number (Country code + digits, e.g. 919766135372)</label>
+                <input type="text" id="set-whatsapp" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-email" data-i18n="admin.setEmail">Studio Email</label>
+                <input type="email" id="set-email" class="form-control" required />
+              </div>
+              <div class="form-group full">
+                <label for="set-address" data-i18n="admin.setAddress">Studio Address</label>
+                <input type="text" id="set-address" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="set-hours" data-i18n="admin.setHours">Working Hours</label>
+                <input type="text" id="set-hours" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="set-insta-handle" data-i18n="admin.setInstaHandle">Instagram Handle</label>
+                <input type="text" id="set-insta-handle" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="set-insta-url" data-i18n="admin.setInstaUrl">Instagram Profile URL</label>
+                <input type="url" id="set-insta-url" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="set-map-embed" data-i18n="admin.setMapEmbed">Google Maps Embed URL</label>
+                <input type="url" id="set-map-embed" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label for="set-announcement" data-i18n="admin.setAnnouncement">Top Announcement Banner Text</label>
+                <input type="text" id="set-announcement" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label for="set-hero-title" data-i18n="admin.setHeroTitle">Homepage Hero Headline</label>
+                <input type="text" id="set-hero-title" class="form-control" />
+              </div>
+              <div class="form-group full">
+                <label for="set-hero-subtitle" data-i18n="admin.setHeroSubtitle">Homepage Hero Subtitle</label>
+                <textarea id="set-hero-subtitle" class="form-control" rows="2"></textarea>
+              </div>
+              <div class="form-group full" style="display:flex;flex-direction:row;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary" data-i18n="admin.saveSettingsBtn">Save Website Settings</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="grid-2">
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2 class="admin-card-title" data-i18n="admin.changePassTitle">Change Admin Password</h2>
+              </div>
+              <form id="admin-password-form" style="display:grid;gap:0.9rem;">
+                <div class="form-group">
+                  <label for="pwd-current" data-i18n="admin.pwdCurrent">Current Password</label>
+                  <input type="password" id="pwd-current" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="pwd-new" data-i18n="admin.pwdNew">New Password (min 6 characters)</label>
+                  <input type="password" id="pwd-new" class="form-control" minlength="6" required />
+                </div>
+                <div class="form-group">
+                  <label for="pwd-confirm" data-i18n="admin.pwdConfirm">Confirm New Password</label>
+                  <input type="password" id="pwd-confirm" class="form-control" minlength="6" required />
+                </div>
+                <button type="submit" class="btn btn-gold btn-sm" style="justify-self:start;" data-i18n="admin.updatePassBtn">Update Admin Password</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h2 class="admin-card-title" data-i18n="admin.restoreDemoTitle">Restore Demo Dataset</h2>
+              </div>
+              <p style="font-size:0.9rem;color:var(--text-secondary);" data-i18n="admin.restoreDemoDesc">
+                Reset all courses, services, gallery items, sample admissions, bookings, and settings back to the curated Komal's Makeover Academy demo dataset.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo" data-i18n="admin.restoreDemoBtn">Reset to Default Demo Data</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Export Data -->
+        <section class="admin-panel" id="panel-export">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 class="admin-card-title" data-i18n="admin.exportTitle">Export Academy &amp; Studio Data (CSV / JSON)</h2>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:1.5rem;" data-i18n="admin.exportDesc">
+              Download Excel-compatible UTF-8 CSV spreadsheets or a complete JSON backup of all LocalStorage tables.
+            </p>
+            <div class="grid-3">
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expStudentsTitle">Student Admissions</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expStudentsDesc">All online student registrations, courses, batch &amp; fee details.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="export-students-csv" data-i18n="admin.expStudentsBtn">Download Students CSV</button>
+              </div>
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expBookingsTitle">Appointment Bookings</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expBookingsDesc">All bridal &amp; makeover appointments, statuses &amp; cancellation notes.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="export-bookings-csv" data-i18n="admin.expBookingsBtn">Download Bookings CSV</button>
+              </div>
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expCoursesTitle">Courses Catalog</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expCoursesDesc">Course names, durations, batches &amp; certificate titles.</p>
+                <button type="button" class="btn btn-gold btn-sm" id="export-courses-csv" data-i18n="admin.expCoursesBtn">Download Courses CSV</button>
+              </div>
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expServicesTitle">Makeup Services</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expServicesDesc">Service packages, categories, duration &amp; inclusions.</p>
+                <button type="button" class="btn btn-gold btn-sm" id="export-services-csv" data-i18n="admin.expServicesBtn">Download Services CSV</button>
+              </div>
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expEnqTitle">Customer Enquiries</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expEnqDesc">Contact page enquiries, phone numbers &amp; follow-up status.</p>
+                <button type="button" class="btn btn-outline btn-sm" id="export-enquiries-csv" data-i18n="admin.expEnqBtn">Download Enquiries CSV</button>
+              </div>
+              <div class="luxury-card" style="padding:1.35rem;">
+                <h3 class="card-title" style="font-size:1.35rem;" data-i18n="admin.expBackupTitle">Full System Backup</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="admin.expBackupDesc">Export every LocalStorage dataset in a single JSON archive.</p>
+                <button type="button" class="btn btn-soft btn-sm" id="export-all-json" data-i18n="admin.expBackupBtn">Download Full JSON</button>
+              </div>
+            </div>
+            <div style="margin-top:1.25rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="export-reviews-csv" data-i18n="admin.expReviewsBtn">Export Customer Reviews CSV</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admin Reusable Modal -->
+  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="font-display" id="admin-modal-title" style="font-size:1.75rem;">Modal</h2>
+        <button type="button" class="modal-close" id="admin-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

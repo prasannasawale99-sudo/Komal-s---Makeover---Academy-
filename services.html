@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c84b78" />
+  <title data-i18n="title.services">Makeup Services &amp; Online Booking | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="site-announcement"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> <span>/</span> <span data-i18n="nav.services">Services &amp; Booking</span></div>
+      <h1 data-i18n-html="services.pageTitle">Luxury <em class="gold-text">Makeup Services</em> &amp; Booking</h1>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;" data-i18n="services.pageSubtitle">
+        From timeless Indian bridal looks to pre-bridal skin rituals, reserve your studio session online or check your existing appointment status.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Services Catalog -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+          <div class="filter-pills" id="service-filter-pills"></div>
+          <a href="#track-booking" class="btn btn-outline btn-sm" data-i18n="services.trackLinkBtn">Track / Cancel Existing Booking →</a>
+        </div>
+
+        <div class="grid-3" id="services-catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Online Appointment Booking Form -->
+    <section class="section section-alt" id="book-appointment">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="services.bookEyebrow">Instant Reservation</span>
+          <h2 class="section-title" data-i18n-html="services.bookTitle">Book Your <em>Makeup Appointment</em></h2>
+          <p class="section-subtitle" data-i18n="services.bookSubtitle">
+            Choose your preferred makeup service, date, and studio time slot. Our team confirms reservations promptly via WhatsApp &amp; phone.
+          </p>
+        </div>
+
+        <div style="max-width:860px;margin:0 auto;">
+          <form class="form-panel" id="booking-form" novalidate>
+            <div style="background:var(--gold-soft);border:1px solid var(--border-subtle);border-radius:12px;padding:0.9rem 1.15rem;margin-bottom:1.35rem;font-size:0.9rem;" id="bk-price-preview">
+              Select a makeup service to view category &amp; session duration.
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="bk-service" data-i18n="services.labelService">Select Makeup Service *</label>
+                <select id="bk-service" class="form-control" required></select>
+                <span class="field-error" id="bk-service-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-date" data-i18n="services.labelDate">Select Appointment Date *</label>
+                <input type="date" id="bk-date" class="form-control" required />
+                <span class="field-error" id="bk-date-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-time" data-i18n="services.labelTime">Select Appointment Time *</label>
+                <select id="bk-time" class="form-control" required>
+                  <option value="" data-i18n="services.chooseTimeOption">-- Choose Time Slot --</option>
+                  <option value="09:00 AM" data-i18n="services.timeEarly">09:00 AM (Early Bridal Slot)</option>
+                  <option value="10:30 AM" data-i18n="services.time1030">10:30 AM</option>
+                  <option value="12:00 PM" data-i18n="services.time1200">12:00 PM</option>
+                  <option value="02:00 PM" data-i18n="services.time1400">02:00 PM</option>
+                  <option value="03:30 PM" data-i18n="services.time1530">03:30 PM</option>
+                  <option value="05:00 PM" data-i18n="services.timeEvening">05:00 PM (Evening Glam)</option>
+                  <option value="06:30 PM" data-i18n="services.time1830">06:30 PM</option>
+                </select>
+                <span class="field-error" id="bk-time-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-name" data-i18n="services.labelName">Customer Full Name *</label>
+                <input type="text" id="bk-name" class="form-control" placeholder="e.g., Priya Sharma" data-i18n-placeholder="services.placeholderName" required />
+                <span class="field-error" id="bk-name-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-mobile" data-i18n="services.labelMobile">Mobile Number (WhatsApp) *</label>
+                <input type="tel" id="bk-mobile" class="form-control" placeholder="10-digit mobile number" data-i18n-placeholder="services.placeholderMobile" required />
+                <span class="field-error" id="bk-mobile-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-email" data-i18n="services.labelEmail">Email Address (Optional)</label>
+                <input type="email" id="bk-email" class="form-control" placeholder="you@example.com" data-i18n-placeholder="services.placeholderEmail" />
+              </div>
+
+              <div class="form-group">
+                <label for="bk-venue" data-i18n="services.labelVenue">Session Location</label>
+                <select id="bk-venue" class="form-control">
+                  <option value="At Studio (Jamner Road, Bodwad)" data-i18n="services.venueStudio">At Studio (Jamner Road, Bodwad)</option>
+                  <option value="Client Venue / Destination" data-i18n="services.venueClient">Client Venue / Destination</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="bk-notes" data-i18n="services.labelNotes">Outfit Color / Skin Notes (Optional)</label>
+                <textarea id="bk-notes" class="form-control" rows="3" placeholder="Share your event timing, lehenga/saree shade, or skin sensitivities..." data-i18n-placeholder="services.placeholderNotes"></textarea>
+              </div>
+
+              <div class="form-group full" style="margin-top:0.35rem;">
+                <button type="submit" class="btn btn-primary btn-lg" data-i18n="services.submitBookingBtn">Confirm Appointment Request</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="booking-confirmation-area" style="margin-top:1.75rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Status Lookup & Cancellation Request -->
+    <section class="section" id="track-booking">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="services.trackEyebrow">Booking Management</span>
+          <h2 class="section-title" data-i18n-html="services.trackTitle">Check Status or Request <em>Cancellation</em></h2>
+          <p class="section-subtitle" data-i18n-html="services.trackSubtitle">
+            Enter your Booking Reference ID (e.g. <strong>BK-2026-501</strong>) or registered Mobile Number to view live status, download your slip, or submit a cancellation request.
+          </p>
+        </div>
+
+        <div style="max-width:780px;margin:0 auto;">
+          <form class="toolbar-panel" id="track-booking-form" style="margin-bottom:1.5rem;">
+            <div class="search-box" style="max-width:none;flex:1;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="track-query" placeholder="Enter Booking ID (BK-2026-501) or Mobile (9819223344)" data-i18n-placeholder="services.trackPlaceholder" />
+            </div>
+            <button type="submit" class="btn btn-gold" data-i18n="services.trackBtn">Check Booking Status</button>
+          </form>
+
+          <div id="track-booking-results"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

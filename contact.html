@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c84b78" />
+  <title data-i18n="title.contact">Contact &amp; Enquiries | Komal's Makeover Academy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="site-announcement"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> <span>/</span> <span data-i18n="nav.contact">Contact</span></div>
+      <h1 data-i18n-html="contact.pageTitle">Connect with <em class="gold-text">Our Studio</em></h1>
+      <p class="section-subtitle" style="max-width:660px;margin:0 auto;" data-i18n="contact.pageSubtitle">
+        Reach out for course counseling, bridal trial dates, group bookings, or a guided tour of our Jamner Road, Bodwad academy campus.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" style="margin-bottom:3rem;">
+          <div class="luxury-card" style="padding:1.65rem;">
+            <span class="badge badge-pink" style="width:fit-content;margin-bottom:0.75rem;" data-i18n="contact.card1Badge">Visit Campus</span>
+            <h3 class="card-title" style="font-size:1.45rem;" data-i18n="contact.card1Title">Studio Address</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;" data-setting="address"></p>
+            <a href="#" data-setting-href="googleMapsLink" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:auto;" data-i18n="home.visitGoogleMaps">Open in Google Maps</a>
+          </div>
+
+          <div class="luxury-card" style="padding:1.65rem;">
+            <span class="badge badge-gold" style="width:fit-content;margin-bottom:0.75rem;" data-i18n="contact.card2Badge">Talk to Us</span>
+            <h3 class="card-title" style="font-size:1.45rem;" data-i18n="contact.card2Title">Phone &amp; WhatsApp</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:0.4rem;"><strong data-i18n="footer.phoneLabel">Phone:</strong> <span data-setting="phone"></span></p>
+            <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:1rem;"><strong data-i18n="footer.emailLabel">Email:</strong> <span data-setting="email"></span></p>
+            <a href="#" id="contact-wa-btn" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="margin-top:auto;" data-i18n="contact.card2ChatBtn">Chat on WhatsApp</a>
+          </div>
+
+          <div class="luxury-card" style="padding:1.65rem;">
+            <span class="badge badge-pink" style="width:fit-content;margin-bottom:0.75rem;" data-i18n="contact.card3Badge">Hours &amp; Social</span>
+            <h3 class="card-title" style="font-size:1.45rem;" data-i18n="contact.card3Title">Academy Hours</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:1rem;" data-setting="workingHours"></p>
+            <a href="#" data-setting-href="instagramUrl" target="_blank" rel="noopener" class="btn btn-soft btn-sm" style="margin-top:auto;" data-i18n="contact.card3InstaBtn">Follow on Instagram</a>
+          </div>
+        </div>
+
+        <div class="split-feature" style="align-items:start;">
+          <!-- Enquiry Form -->
+          <div>
+            <form class="form-panel" id="contact-enquiry-form" novalidate>
+              <span class="eyebrow" data-i18n="contact.formEyebrow">Direct Message</span>
+              <h2 class="font-display" style="font-size:2rem;margin-bottom:0.4rem;" data-i18n="contact.formTitle">Send an Enquiry</h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.4rem;" data-i18n="contact.formSubtitle">
+                Your enquiry is saved directly to our studio desk and appears instantly in the Admin Dashboard.
+              </p>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="enq-name" data-i18n="contact.labelName">Your Name *</label>
+                  <input type="text" id="enq-name" class="form-control" placeholder="Full name" data-i18n-placeholder="contact.placeholderName" required />
+                  <span class="field-error" id="enq-name-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="enq-phone" data-i18n="contact.labelPhone">Mobile / WhatsApp *</label>
+                  <input type="tel" id="enq-phone" class="form-control" placeholder="10-digit mobile number" data-i18n-placeholder="contact.placeholderPhone" required />
+                  <span class="field-error" id="enq-phone-err"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="enq-email" data-i18n="contact.labelEmail">Email Address</label>
+                  <input type="email" id="enq-email" class="form-control" placeholder="you@example.com" data-i18n-placeholder="contact.placeholderEmail" />
+                </div>
+
+                <div class="form-group">
+                  <label for="enq-interest" data-i18n="contact.labelInterest">Enquiry Topic</label>
+                  <select id="enq-interest" class="form-control">
+                    <option value="Professional Makeup Course" data-i18n="contact.topicPro">Professional Makeup Course</option>
+                    <option value="Bridal Makeup Course" data-i18n="contact.topicBridalCourse">Bridal Makeup Course</option>
+                    <option value="Bridal Makeup Booking" data-i18n="contact.topicBridalBook">Bridal Makeup Booking</option>
+                    <option value="Hair / Skincare / Draping Course" data-i18n="contact.topicOtherCourse">Hair / Skincare / Draping Course</option>
+                    <option value="Fee & Batch Schedule" data-i18n="contact.topicFee">Fee &amp; Batch Schedule</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="enq-message" data-i18n="contact.labelMessage">Message *</label>
+                  <textarea id="enq-message" class="form-control" rows="4" placeholder="How can Komal's team assist you?" data-i18n-placeholder="contact.placeholderMessage" required></textarea>
+                  <span class="field-error" id="enq-message-err"></span>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="contact.submitBtn">Submit Enquiry</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="enq-confirmation" style="margin-top:1.25rem;"></div>
+          </div>
+
+          <!-- Map + Share a Review -->
+          <div style="display:grid;gap:1.75rem;">
+            <div class="map-frame">
+              <iframe title="Komal's Makeover Academy Google Maps" data-setting="googleMapsEmbed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <form class="form-panel" id="public-review-form" style="padding:1.65rem;" novalidate>
+              <h3 class="font-display" style="font-size:1.65rem;margin-bottom:0.3rem;" data-i18n="contact.revTitle">Share Your Experience</h3>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:1rem;" data-i18n="contact.revSubtitle">Brides and students can leave feedback for our studio testimonials.</p>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pub-rev-name" data-i18n="contact.revLabelName">Name *</label>
+                  <input type="text" id="pub-rev-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="pub-rev-role" data-i18n="contact.revLabelRole">Bride / Student Batch *</label>
+                  <input type="text" id="pub-rev-role" class="form-control" placeholder="e.g., Bridal Client" data-i18n-placeholder="contact.revPlaceholderRole" required />
+                </div>
+                <div class="form-group full">
+                  <label for="pub-rev-rating" data-i18n="contact.revLabelRating">Rating</label>
+                  <select id="pub-rev-rating" class="form-control">
+                    <option value="5" data-i18n="contact.revRating5">★★★★★ (5 / 5)</option>
+                    <option value="4" data-i18n="contact.revRating4">★★★★☆ (4 / 5)</option>
+                    <option value="3" data-i18n="contact.revRating3">★★★☆☆ (3 / 5)</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="pub-rev-comment" data-i18n="contact.revLabelComment">Your Review *</label>
+                  <textarea id="pub-rev-comment" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-gold btn-sm" data-i18n="contact.revSubmitBtn">Publish Review</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const waBtn = document.getElementById('contact-wa-btn');
+      function updateContactWa() {
+        if (!waBtn) return;
+        const msg = KMAI18n.getLanguage() === 'mr'
+          ? 'नमस्कार! मला कोमलस् मेकओव्हर अकॅडमीशी संपर्क साधायचा आहे.'
+          : 'Hello! I would like to connect with Komal’s Makeover Academy.';
+        waBtn.href = KMAUI.buildWhatsAppUrl(msg);
+      }
+      updateContactWa();
+
+      const enqForm = document.getElementById('contact-enquiry-form');
+      const enqConfirm = document.getElementById('enq-confirmation');
+      let lastEnquiry = null;
+
+      function setErr(id, msg) {
+        const el = document.getElementById(id);
+        const err = document.getElementById(id + '-err');
+        if (el) el.classList.toggle('is-invalid', Boolean(msg));
+        if (err) err.textContent = msg || '';
+      }
+
+      function renderEnquiryConfirm() {
+        if (!lastEnquiry) return;
+        const { id, name, interest, message } = lastEnquiry;
+        const e = KMAUI.escapeHTML;
+        const waMsg = KMAI18n.getLanguage() === 'mr'
+          ? `नमस्कार! मी ${interest} संदर्भात चौकशी ${id} सबमिट केली आहे: ${message}`
+          : `Hi! I just submitted enquiry ${id} regarding ${interest}: ${message}`;
+        enqConfirm.innerHTML = `
+          <div class="receipt-card" style="padding:1.35rem;">
+            <strong style="color:var(--success);">${e(KMAI18n.t('contact.confirmTitle', { id }))}</strong>
+            <p style="margin:0.4rem 0 0.85rem;font-size:0.9rem;color:var(--text-secondary);">${e(KMAI18n.t('contact.confirmDesc', { name }))}</p>
+            <a href="${KMAUI.buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${e(KMAI18n.t('contact.confirmWaBtn'))}</a>
+          </div>
+        `;
+      }
+
+      enqForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const name = document.getElementById('enq-name').value.trim();
+        const phone = document.getElementById('enq-phone').value.replace(/\s+/g, '');
+        const email = document.getElementById('enq-email').value.trim();
+        const interest = document.getElementById('enq-interest').value;
+        const message = document.getElementById('enq-message').value.trim();
+
+        setErr('enq-name', '');
+        setErr('enq-phone', '');
+        setErr('enq-message', '');
+
+        let ok = true;
+        if (name.length < 2) { setErr('enq-name', KMAI18n.t('contact.errName')); ok = false; }
+        if (!/^[+\d][\d\s-]{8,14}$/.test(phone)) { setErr('enq-phone', KMAI18n.t('contact.errPhone')); ok = false; }
+        if (message.length < 5) { setErr('enq-message', KMAI18n.t('contact.errMessage')); ok = false; }
+        if (!ok) {
+          KMAUI.showToast(KMAI18n.t('contact.errToast'), 'error');
+          return;
+        }
+
+        const res = KMAStorage.addEnquiry({ name, phone, email, interest, message });
+        if (!res.ok) {
+          KMAUI.showToast(res.error, 'error');
+          return;
+        }
+
+        KMAUI.showToast(KMAI18n.t('contact.toastSent', { id: res.record.id }));
+        enqForm.reset();
+        lastEnquiry = { id: res.record.id, name, interest, message };
+        renderEnquiryConfirm();
+      });
+
+      const revForm = document.getElementById('public-review-form');
+      revForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const name = document.getElementById('pub-rev-name').value.trim();
+        const role = document.getElementById('pub-rev-role').value.trim();
+        const rating = Number(document.getElementById('pub-rev-rating').value) || 5;
+        const comment = document.getElementById('pub-rev-comment').value.trim();
+
+        if (!name || !role || !comment) {
+          KMAUI.showToast(KMAI18n.t('contact.revErrToast'), 'error');
+          return;
+        }
+        KMAStorage.addReview({ name, role, rating, category: role.toLowerCase().includes('student') ? 'Academy' : 'Service', comment, featured: true });
+        revForm.reset();
+        KMAUI.showToast(KMAI18n.t('contact.revToastSuccess'));
+      });
+
+      document.addEventListener('kma:langchange', () => {
+        updateContactWa();
+        renderEnquiryConfirm();
+      });
+    });
+  </script>
+</body>
+</html>
